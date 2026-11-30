@@ -65,7 +65,7 @@ Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekV
 
         // In alle andere stappen is slaVacatureOp niet beschikbaar
         // TODO (Les 13): voeg zoekOpgeslagenVacatures toe aan activeTools als je die tool hebt gemaakt
-        return { activeTools: ['zoekVacatures', 'analyseerVacature'] };
+        return { activeTools: ['zoekVacatures', 'analyseerVacature', 'zoekOpgeslagenVacatures'] };
       },
       // Les 12: stop na maximaal MAX_STAPPEN stappen, of meteen nadat zoekVacatures is uitgevoerd.
       // Zo schrijft het model na de zoekresultaten geen tekst meer en staan alleen de kaartjes in de chat.

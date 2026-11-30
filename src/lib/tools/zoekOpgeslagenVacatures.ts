@@ -1,3 +1,6 @@
+import { tool } from "ai";
+import { z } from "zod";
+import { zoekOpBetekenis } from '@/lib/vacature/cruds';
 // Les 13: tool die op betekenis zoekt in de opgeslagen vacatures.
 
 // TODO: maak met tool() een tool zoekOpgeslagenVacatures met:
@@ -6,4 +9,14 @@
 //   - een execute-functie die zoekOpBetekenis() uit src/lib/vacature/cruds.ts aanroept
 // Deze tool haalt alleen iets op en heeft dus geen goedkeuring nodig.
 
-export {};
+const zoekOpgeslagenVacatures = tool({
+    description: 'Zoek op betekenis in de vacatures die de gebruiker eerder opsloeg.',
+    inputSchema: z.object({
+        zoekvraag: z.string().describe('De zoekvraag die de gebruiker heeft ingevoerd.'),
+        niveau: z.enum(['junior', 'medior', 'senior', 'onbekend']).nullable().describe('Niveau om op te filteren, of null als de gebruiker geen niveau heeft ingevoerd.'),
+    }),
+    execute: async ({ zoekvraag, niveau }) => 
+        zoekOpBetekenis(zoekvraag, niveau),
+});
+
+export {zoekOpgeslagenVacatures};

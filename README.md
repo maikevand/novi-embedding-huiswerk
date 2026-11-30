@@ -10,6 +10,11 @@
 2. Ik heb meegenomen functietitel, vaardigheden en niveau, omdat ik denk dat dit de meest kenmerkende factoren in een vacature zijn waarop vergeleken kan worden. Als je de hele tekst zou embedden, zou ook veel irrelevante informatie meegenomen worden (al loop je ook het risico dat je relevante informatie gaat missen).
 3. Zodat je alle rijen in één keer kan embedden, wat efficienter werkt. 
 
+### 3. Zoek op betekenis
+1. 0.4. Bij deze waarde verschenen er geen irrelevante vacatures, maar als ik koos voor 0.5 of 0.6 met dezelfde zoekvragen werden er te weinig vacatures gevonden.
+2. Met .select haal je alleen gegevens op, maar bij zoeken op betekenis moet ook similarity worden berekend. Hiervoor gebruiken we een SQL-functie die de embedding van de zoekvraag vergelijkt met de embedding van de opgeslagen vacatures en vervolgens de vacatures weergeeft waarvan de similarity met de zoekvraag boven een minimale drempelwaarde uit komen. 
+3. Als je heel specifieke wensen hebt voor een vacature. Bv. als je specifiek met React wil gaan werken, is het handig als deze term expliciet in de vacature genoemd wordt. 
+
 ## Opdrachtbeschrijving
 
 In de vorige opdracht kon je chatbot actuele data ophalen en een tekst analyseren. In deze opdracht ga je die resultaten opslaan vanuit de chat, en daarna op betekenis zoeken in alles wat je hebt opgeslagen. Zoeken op betekenis betekent dat "frontend developer" ook een opgeslagen vacature voor een "React-ontwikkelaar" vindt, terwijl die woorden nergens overeenkomen.
