@@ -20,6 +20,11 @@
 2. Omdat de embedding eerder al is opgeslagen in de database bij het bewaren van de vacature.
 3. Aparte pagina, omdat dit de chat overzichtelijker houdt, en de gebruiker kan in één oogopslag opgeslagen en vergelijkbare vacatures bekijken.
 
+### 5. Test je applicatie en ontdek de valkuilen
+1. Als ik naar een vacature zocht die niet bestaat in mijn database, kwam er terecht een melding dat er geen passende vacature gevonden was. Het was moeilijk om een optimale drempelwaarde te vinden. Bij 0.4 werden relevante vacatures gemist (React vs Frontend), maar bij 0.3 werden irrelevante vacatures gemeld (bakker vs. slager). Omdat de laatste similarity hoger was dan de eerste, heb ik ervoor gekozen de drempelwaarde op 0.3 te laten staan (liever iets te veel irrelevante resultaten, dan relevante resultaten missen).
+2. Elk model werkt met andere waarden. Er moet nagegaan worden of de dimensies en de drempelwaarde aangepast moeten worden. Ook moet de embedding voor alle opgeslagen vacatures opnieuw berekend worden met embedMany().
+3. API-keys, secret keys, wachtwoorden, privacygevoelige persoonlijke of bedrijfsmatige informatie. 
+
 ## Opdrachtbeschrijving
 
 In de vorige opdracht kon je chatbot actuele data ophalen en een tekst analyseren. In deze opdracht ga je die resultaten opslaan vanuit de chat, en daarna op betekenis zoeken in alles wat je hebt opgeslagen. Zoeken op betekenis betekent dat "frontend developer" ook een opgeslagen vacature voor een "React-ontwikkelaar" vindt, terwijl die woorden nergens overeenkomen.

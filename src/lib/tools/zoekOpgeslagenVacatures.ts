@@ -16,8 +16,8 @@ const zoekOpgeslagenVacatures = tool({
         zoekvraag: z.string().describe('De zoekvraag die de gebruiker heeft ingevoerd.'),
         niveau: z.enum(['junior', 'medior', 'senior', 'onbekend']).nullable().describe('Niveau om op te filteren, of null als de gebruiker geen niveau heeft ingevoerd.'),
     }),
-    execute: async ({ zoekvraag, niveau }) => 
+    execute: async ({ zoekvraag, niveau }) =>
         zoekOpBetekenis(zoekvraag, niveau),
 });
 
-export {zoekOpgeslagenVacatures};
+export { zoekOpgeslagenVacatures };

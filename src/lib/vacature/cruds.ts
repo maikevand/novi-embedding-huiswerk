@@ -36,7 +36,7 @@ export async function zoekOpBetekenis(zoekvraag: string, niveau: string | null) 
     console.log('Zoekvraag:', zoekvraag, 'Niveau:', niveau);
     const { data, error } = await supabase.rpc('match_vacatures', {
         query_embedding: JSON.stringify(embedding),
-        match_threshold: 0.4,
+        match_threshold: 0.3,
         match_count: 5,
         filter_niveau: niveau ?? undefined,
     });
