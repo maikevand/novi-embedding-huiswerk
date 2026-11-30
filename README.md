@@ -15,6 +15,11 @@
 2. Met .select haal je alleen gegevens op, maar bij zoeken op betekenis moet ook similarity worden berekend. Hiervoor gebruiken we een SQL-functie die de embedding van de zoekvraag vergelijkt met de embedding van de opgeslagen vacatures en vervolgens de vacatures weergeeft waarvan de similarity met de zoekvraag boven een minimale drempelwaarde uit komen. 
 3. Als je heel specifieke wensen hebt voor een vacature. Bv. als je specifiek met React wil gaan werken, is het handig als deze term expliciet in de vacature genoemd wordt. 
 
+### 4. Zoeken als tool en vergelijkbare items
+1. Zoek op betekenis in de vacatures die de gebruiker eerder opsloeg. Gebruik deze tool altijd als de gebruiker naar opgeslagen vacatures vraagt.
+2. Omdat de embedding eerder al is opgeslagen in de database bij het bewaren van de vacature.
+3. Aparte pagina, omdat dit de chat overzichtelijker houdt, en de gebruiker kan in één oogopslag opgeslagen en vergelijkbare vacatures bekijken.
+
 ## Opdrachtbeschrijving
 
 In de vorige opdracht kon je chatbot actuele data ophalen en een tekst analyseren. In deze opdracht ga je die resultaten opslaan vanuit de chat, en daarna op betekenis zoeken in alles wat je hebt opgeslagen. Zoeken op betekenis betekent dat "frontend developer" ook een opgeslagen vacature voor een "React-ontwikkelaar" vindt, terwijl die woorden nergens overeenkomen.

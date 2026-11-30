@@ -45,7 +45,25 @@ export async function zoekOpBetekenis(zoekvraag: string, niveau: string | null) 
     return data;
 }
 
+export async function getOpgeslagenVacatures() {
+    const supabase = createSupabaseServerClient();
+
+    const { data, error } = await supabase.from('vacatures').select('*');
+    if (error) throw error;
+    return data;
+}
 
 // TODO (Les 13): maak een functie die je opgeslagen vacatures ophaalt voor de pagina /opgeslagen
 
 // TODO (Les 13): maak een functie die met supabase.rpc() de vergelijkbare vacatures bij een vacature-id ophaalt
+
+export async function getVergelijkbareVacatures(vacatureId: string) {
+    const supabase = createSupabaseServerClient();
+    const { data, error } = await supabase.rpc('vergelijkbare_vacatures', {
+        bron_vacature_id: vacatureId,
+        match_count: 5,
+        match_threshold: 0.7,
+    });
+    if (error) throw error;
+    return data;
+}
