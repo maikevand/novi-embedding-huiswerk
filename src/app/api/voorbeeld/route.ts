@@ -1,7 +1,7 @@
 import {cosineSimilarity, embed, embedMany} from "ai";
 import {EMBEDDING_MODEL} from "@/lib/vacature/embedding";
 
-const ZOEKVRAAG = 'Frontend developer met React'
+const ZOEKVRAAG = 'Hoe bak ik een lekker tortilla de patata?'
 const TEKSTEN = [
     'Wij zoeken een React-ontwikkelaar',
     'Frontend engineer met ervaring in TypeScript',
