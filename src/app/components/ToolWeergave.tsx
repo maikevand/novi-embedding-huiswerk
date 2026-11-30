@@ -3,6 +3,7 @@ import type { ChatAddToolApproveResponseFunction } from 'ai';
 import type { ChatMessagePart } from '@/lib/chat/types';
 // Les 13: kaart voor goedkeuring
 import GoedkeuringKaart from '@/app/components/GoedkeuringKaart';
+import OpgeslagenResultaten from '@/app/components/OpgeslagenResultaten';
 // TODO (Les 13): importeer OpgeslagenResultaten als je de case voor zoekOpgeslagenVacatures toevoegt
 import VacatureKaart from '@/app/components/VacatureKaart';
 import VacatureLijst from '@/app/components/VacatureLijst';
@@ -57,6 +58,10 @@ export default function ToolWeergave({ part, addToolApprovalResponse }: ToolWeer
             return <Bezig tekst="Opslaan voorbereiden..." />;
 
         // TODO (Les 13): voeg een case toe voor 'tool-zoekOpgeslagenVacatures' met <OpgeslagenResultaten resultaten={part.output} />
+        case 'tool-zoekOpgeslagenVacatures':
+            if (part.state === 'output-available') return <OpgeslagenResultaten resultaten={part.output} />;
+            if (part.state === 'output-error') return <Fout tekst="Het zoeken naar opgeslagen vacatures is mislukt." />;
+            return <Bezig tekst="Opgeslagen vacatures zoeken..." />;
 
         default:
             return null;

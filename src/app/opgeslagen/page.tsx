@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 import VergelijkbareLijst from '@/app/components/VergelijkbareLijst';
 import type { OpgeslagenResultaat } from '@/app/components/OpgeslagenResultaten';
+import { getOpgeslagenVacatures, getVergelijkbareVacatures } from '@/lib/vacature/cruds';
 
 type OpgeslagenVacature = {
     id: string;
@@ -33,7 +34,7 @@ async function OpgeslagenLijst() {
     await connection();
 
     // TODO: haal hier je opgeslagen vacatures op uit Supabase, met een functie uit src/lib/vacature/cruds.ts
-    const vacatures: OpgeslagenVacature[] = [];
+    const vacatures: OpgeslagenVacature[] = await getOpgeslagenVacatures();
 
     if (vacatures.length === 0) {
         return <p className="text-gray-500">Je hebt nog geen vacatures opgeslagen.</p>;
@@ -62,7 +63,7 @@ async function OpgeslagenLijst() {
 
 async function Vergelijkbaar({ vacatureId }: { vacatureId: string }) {
     // TODO: haal de vergelijkbare vacatures op met je SQL-functie, op basis van de embedding die al in de database staat
-    const vergelijkbaar: OpgeslagenResultaat[] = [];
+    const vergelijkbaar: OpgeslagenResultaat[] = await getVergelijkbareVacatures(vacatureId);
 
     return (
         <div data-vacature-id={vacatureId}>

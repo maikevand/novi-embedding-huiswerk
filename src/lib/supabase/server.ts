@@ -1,5 +1,6 @@
 import {createClient} from "@supabase/supabase-js";
 import {Database} from "@/lib/supabase/database.types";
+import 'server-only';
 
 export function createSupabaseServerClient() {
     const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY
