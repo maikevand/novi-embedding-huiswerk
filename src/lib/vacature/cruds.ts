@@ -1,11 +1,13 @@
 // Toegevoegd: aparte functie in src/lib die een gecontroleerde vacature opslaat, zoals saveChat() bij de chatgeschiedenis
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import type { Vacature } from '@/lib/vacature/schema';
+import { embeddingTekst, maakEmbedding } from '@/lib/vacature/embedding';
 
 export async function saveVacature(vacature: Vacature, tekst: string) {
     const supabase = createSupabaseServerClient();
 
     // TODO (Les 13): maak hier met maakEmbedding() een embedding van embeddingTekst(vacature)
+    const embedding = await maakEmbedding(embeddingTekst(vacature));
 
     // camelCase uit het schema wordt hier omgezet naar snake_case in de database
     const { error } = await supabase
@@ -19,6 +21,7 @@ export async function saveVacature(vacature: Vacature, tekst: string) {
             vaardigheden: vacature.vaardigheden,
             remote: vacature.remote,
             tekst,
+            embedding: JSON.stringify(embedding),
             // TODO (Les 13): sla de embedding op in de kolom embedding. In de gegenereerde types is dat een string: gebruik JSON.stringify(embedding)
         });
 

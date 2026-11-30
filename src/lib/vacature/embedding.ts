@@ -2,15 +2,15 @@
 
 // TODO: kies een embeddingmodel, bijvoorbeeld openai.embeddingModel('text-embedding-3-small')
 import {openai} from "@ai-sdk/openai";
-import {Vacature} from "../../../../ai-dev-chatbot-docent-les-13/src/lib/vacature/schema";
-import {embed} from "ai";
+import type { Vacature } from '@/lib/vacature/schema';
+import {embed, embedMany} from "ai";
 
 export const EMBEDDING_MODEL = openai.embeddingModel('text-embedding-3-small')
 
 // TODO: maak een functie embeddingTekst(vacature) die bepaalt welke velden je embedt.
 //       Denk na: alleen de titel, ook niveau en vaardigheden, of de hele tekst?
 
-export function embeddingTekst(vacature: Vacature) {
+export function embeddingTekst(vacature: Pick<Vacature, 'functietitel' | 'niveau' | 'vaardigheden'>) {
     const result = [
         vacature.functietitel,
         `Niveau: ${vacature.niveau}`,
@@ -27,6 +27,14 @@ export async function maakEmbedding(tekst: string) {
         value: tekst,
     })
     return embedding;
+}
+
+export async function maakEmbeddings(teksten: string[]) {
+    const { embeddings } = await embedMany({
+        model: EMBEDDING_MODEL,
+        values: teksten,
+    })
+    return embeddings;
 }
 
 export {};

@@ -1,3 +1,15 @@
+## Antwoorden op de vragen
+### 1. Opslaan vanuit de chat met goedkeuring
+1. Bij opslaan of andere wijzigingen aanbrengen is goedkeuring ingesteld, in dit geval opslaan van een vacature, omdat je een menselijke check wil hebben voordat er veranderingen worden aangebracht in de database. Opzoeken van vacatures heeft geen goedkeuring nodig, omdat hiermee alleen data wordt opgehaald, er worden geen wijzigingen in de database aangebracht.
+2. Omdat de goedkeuring van de gebruiker niet betekent dat de gegevens inhoudelijk of technisch correct zijn. Hiermee voorkom je dat er onlogische of ongeldige gegevens worden opgeslagen in de database.
+3. Input-streaming (het model maakt de input aan), input-available (volledige input is beschikbaar), approval-requested (gebruiker is om toestemming gevraagd), approval responded (gebruiker heeft goedgekeurd of geweiger), output available (als goedgekeurd, opslaan is succesvol uitgevoerd) of output-denied (als opslaan afgekeurd is).
+4. Hiermee dwing je deze stap af. Bij alleen vermelden in de instructies loop je het risico dat het model deze stap alsnog overslaat. Hierdoor ben je niet afhankelijk van hoe het model de instructies interpreteert en heb je meer controle over de volgorde van de stappen.
+
+### 2. Maak embeddings en sla ze op
+1. Een embedding is een lijst getallen waarmee de betekenis vergeleken kan worden met andere embeddings. Hoe dichterbij de vectoren bij elkaar liggen, hoe meer de betekenis op elkaar lijkt. Een embeddingmodel kijkt niet zozeer naar de woorden zelf, maar juist naar de inhoud/betekenis van de woorden.
+2. Ik heb meegenomen functietitel, vaardigheden en niveau, omdat ik denk dat dit de meest kenmerkende factoren in een vacature zijn waarop vergeleken kan worden. Als je de hele tekst zou embedden, zou ook veel irrelevante informatie meegenomen worden (al loop je ook het risico dat je relevante informatie gaat missen).
+3. Zodat je alle rijen in één keer kan embedden, wat efficienter werkt. 
+
 ## Opdrachtbeschrijving
 
 In de vorige opdracht kon je chatbot actuele data ophalen en een tekst analyseren. In deze opdracht ga je die resultaten opslaan vanuit de chat, en daarna op betekenis zoeken in alles wat je hebt opgeslagen. Zoeken op betekenis betekent dat "frontend developer" ook een opgeslagen vacature voor een "React-ontwikkelaar" vindt, terwijl die woorden nergens overeenkomen.
